@@ -1,22 +1,17 @@
 class Solution {
 public:
     vector<int> getSumAbsoluteDifferences(vector<int>& nums) {
-        int n = nums.size();
-        int sum = accumulate(nums.begin(), nums.end(), 0);
-        int lsum = 0;
-        vector<int> ans;
-        for (int i = 0; i < n; i++) {
-            int rsum = sum - lsum - nums[i];
-
-            int lcnt = i;
-            int rcnt = n - 1 - i;
-            
-            int lt = lcnt * nums[i] - lsum;
-            int rt = rsum - rcnt * nums[i];
-            
-            ans.push_back(lt + rt);
-            lsum += nums[i];
+        int sum = 0;
+        for (int n : nums) sum += n;
+        int left = 0;
+        int right = sum;
+        vector<int> result(nums.size(), 0);
+        for (int i = 0; i < nums.size(); i++) {
+            int n = nums[i];
+            right -= n;
+            result[i] = n * i - left + right - n * (nums.size() - i - 1);
+            left += n;
         }
-        return ans;
+        return result;
     }
 };
